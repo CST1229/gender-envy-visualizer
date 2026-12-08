@@ -1,6 +1,6 @@
 extends Node
 
-var console_log := "...could you tell i'm incredibly jealous of trans women?    -CST1229\
+var console_log := "...someday i'll figure myself out. but not today is not the day!    -CST1229\
 \n\nThis is the console log.\nStuff will go here.\n\n";
 var mute := false;
 

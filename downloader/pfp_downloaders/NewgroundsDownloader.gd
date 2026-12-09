@@ -1,0 +1,62 @@
+extends Downloader
+
+@onready var page_request: HTTPRequest = $PageRequest;
+@onready var image_request: HTTPRequest = $ImageRequest;
+
+var headers := [Global.HONEST_UA];
+
+func _ready() -> void:
+	page_request.request_completed.connect(_on_page_request_completed);
+	image_request.request_completed.connect(_on_image_request_completed);
+	
+	super();
+
+func _fetch_pfp() -> void:
+	var url := "https://" + target_handle + ".newgrounds.com/";
+	page_request.request(url, headers);
+
+func _on_page_request_completed(
+	result: int,
+	response_code: int,
+	_headers: PackedStringArray,
+	body: PackedByteArray
+) -> void:
+	if result != OK:
+		download_complete.emit(
+			null, "Failed to fetch Newgrounds page. Result code: " + error_string(result)
+			);
+		return
+	if response_code != 200:
+		download_complete.emit(
+			null, "failed to fetch Newgrounds page. Response code: " + str(response_code)
+		);
+		Global.print_text(body.get_string_from_utf8());
+		return
+		
+	var html := body.get_string_from_utf8();
+	
+	var regex := RegEx.new();
+	regex.compile('<meta property="og:image" content="([^"]+)">');
+	
+	var match_result := regex.search(html);
+	if match_result:
+		var pfp_url := match_result.get_string(1);
+		
+		image_request.request(pfp_url, headers);
+	else:
+		download_complete.emit(null, "could not find profile picture meta tag in html");
+
+func _on_image_request_completed(
+	result: int,
+	response_code: int,
+	_headers: PackedStringArray,
+	body: PackedByteArray
+) -> void:
+	if result != OK or response_code != 200:
+		download_complete.emit(null, "Failed to download PFP.");
+		return;
+	
+	load_image(body);
+
+func get_url_for_handle(handle: String) -> String:
+	return "https://%s.newgrounds.com/" % handle;

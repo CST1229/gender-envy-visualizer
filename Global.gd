@@ -1,5 +1,7 @@
 extends Node
 
+const HONEST_UA = "User-Agent: CST1229's PFP ball fetcher, contact: cst1229@outlook.com | source: github.com/CST1229/gender-envy-visualizer"
+
 var console_log := "...someday i'll figure myself out. but not today is not the day!    -CST1229\
 \n\nThis is the console log.\nStuff will go here.\n\n";
 var mute := false;

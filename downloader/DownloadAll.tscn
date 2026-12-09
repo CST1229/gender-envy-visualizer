@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dynifdgveh1m6" path="res://downloader/pfp_downloaders/DADownloader.tscn" id="8_b2v1h"]
 [ext_resource type="PackedScene" uid="uid://bc868kxwnxpgb" path="res://downloader/pfp_downloaders/OtherDownloader.tscn" id="8_erl3e"]
 [ext_resource type="PackedScene" uid="uid://4qh33wyi00c2" path="res://downloader/pfp_downloaders/DisqusDownloader.tscn" id="9_acj4u"]
+[ext_resource type="PackedScene" uid="uid://duixuaq5hkhgs" path="res://downloader/pfp_downloaders/NewgroundsDownloader.tscn" id="10_85s3q"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_acj4u"]
 content_margin_left = 16.0
@@ -74,6 +75,8 @@ vertical_alignment = 1
 [node name="DADownloader" parent="." unique_id=609178525 instance=ExtResource("8_b2v1h")]
 
 [node name="DisqusDownloader" parent="." unique_id=1465133615 instance=ExtResource("9_acj4u")]
+
+[node name="NewgroundsDownloader" parent="." unique_id=632848697 instance=ExtResource("10_85s3q")]
 
 [node name="OtherDownloaderDiscord" parent="." unique_id=1505550586 instance=ExtResource("8_erl3e")]
 platform_id = "dsc"

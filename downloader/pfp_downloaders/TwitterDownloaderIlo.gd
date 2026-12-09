@@ -7,7 +7,7 @@ func _fetch_pfp() -> void:
 	http_request.request_completed.connect(_on_request_completed, ConnectFlags.CONNECT_ONE_SHOT);
 	http_request.request(url, [
 		"Referer: https://keep.md/tools/twitter-profile-picture-downloader/",
-		"User-Agent: CST1229's thingy, contact: cst1229@outlook.com"
+		Global.HONEST_UA
 	], HTTPClient.METHOD_POST, JSON.stringify({"username": target_handle}));
 
 func _on_request_completed(

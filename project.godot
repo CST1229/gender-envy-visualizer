@@ -12,7 +12,7 @@ config_version=5
 
 config/name="gender envy visualizer"
 run/main_scene="uid://dd60vn0ix3jt1"
-config/features=PackedStringArray("4.7")
+config/features=PackedStringArray("4.8")
 boot_splash/bg_color=Color(0.095405765, 0.10056747, 0.4552511, 1)
 boot_splash/show_image=false
 config/icon="uid://doo7cv7rg2mg8"

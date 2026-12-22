@@ -17,5 +17,5 @@ text = "The Altpit"
 [node name="EntryCount" parent="GUI/PersonName" index="0" unique_id=1137725476]
 text = "(Unsorted! %d entries currently!)"
 
-[node name="Music" parent="." index="9" unique_id=340677985]
+[node name="Music" parent="." index="8" unique_id=340677985]
 stream = ExtResource("2_7yksc")
